@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The biharmonic index of trees: proof of a conjecture of Siami and Motee"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  The biharmonic index of a connected graph with n vertices is n times the sum of the inverse squares of its
+  nonzero Laplacian eigenvalues. Siami and Motee conjectured in 2014, in the language of noisy consensus
+  networks, that among all trees with n vertices it is smallest for the star and largest for the path, and that
+  the path has the largest value among all connected graphs. Lin stated the conjecture for trees again in 2021,
+  with uniqueness. This repository has a paper that proves these conjectures and two programs that check them on
+  small graphs. Not peer reviewed. The programs are under the MIT License. The paper and the text are under the
+  Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - biharmonic index
+  - Laplacian eigenvalues
+  - tree
+  - second-order consensus network

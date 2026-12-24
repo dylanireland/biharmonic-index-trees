@@ -1,0 +1,443 @@
+% The biharmonic index of trees: proof of a conjecture of Siami and Motee. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The biharmonic index of trees: proof of a conjecture of Siami and Motee}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.3in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\BH}{\mathrm{BH}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[The biharmonic index of trees]{The biharmonic index of trees: proof of a conjecture of Siami and Motee}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{05C50, 05C05, 05C09, 93A16}
+\keywords{biharmonic index, Laplacian eigenvalues, tree, star, path, second-order consensus network}
+
+\begin{document}
+
+\begin{abstract}
+Let $0=\lambda_1<\lambda_2\le\dots\le\lambda_n$ be the Laplacian eigenvalues of a connected graph $G$ with $n$
+vertices. The sum of the numbers $1/\lambda_i^2$ over $i\ge2$ measures how strongly noise disturbs a second-order
+consensus network on $G$, and $n$ times this sum is the biharmonic index $\mathrm{BH}(G)$. Siami and Motee
+conjectured in 2014 that among all trees with $n$ vertices the sum is smallest for the star and largest for the
+path, and that the path has the largest sum even among all connected graphs. Lin stated the conjecture for trees
+again in 2021, with uniqueness. We prove these conjectures. Every tree $T$ with $n\ge3$ vertices satisfies
+$n(n-2)+1/n\le\mathrm{BH}(T)\le n(n^2-1)(2n^2+7)/180$, with equality on the left only for the star and on the right
+only for the path. The upper bound holds for all connected graphs, again with equality only for the path. The proof
+is elementary. It writes $n\,\mathrm{BH}(T)$ as a sum of squares of whole numbers, one for every ordered pair of
+edges, and shows that this sum grows when two pendant paths at a vertex are joined to one longer path. The lower
+bound also follows from a theorem of Cheng on optimal designs, even for the sum of $1/\lambda_i^p$ with any $p>0$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $G$ be a connected graph with $n$ vertices, and let $0=\lambda_1<\lambda_2\le\dots\le\lambda_n$ be the
+eigenvalues of its Laplacian matrix $L=D-A$, where $D$ is the diagonal matrix of the degrees and $A$ is the
+adjacency matrix. The number
+\begin{equation}\label{eq:BH}
+  \BH(G)=n\sum_{i=2}^n\frac1{\lambda_i^2}
+\end{equation}
+is called the \emph{biharmonic index} of $G$. It is the sum of the squares of the biharmonic distances between all
+unordered pairs of vertices \cite{WLY,YYZP}. We write $K_{1,n-1}$ for the star and $P_n$ for the path with $n$
+vertices.
+
+The question which trees have the smallest and the largest value comes from the theory of networks with noise.
+Siami and Motee \cite{SM} study, among others, networks in which every vertex $i$ has a position $x_i$ and a
+velocity $v_i$ with
+\[
+  \dot x=v,\qquad\dot v=-Lx-\beta Lv+\xi,
+\]
+where $\beta>0$ is a constant and $\xi$ is white noise whose covariance matrix is the identity. The expected value of
+$\sum_i(x_i-\bar x)^2$, where $\bar x$ is the mean of the $x_i$, tends to a limit, which measures how strongly the noise
+disturbs the network. By \cite[(18)]{SM} this limit is
+\begin{equation}\label{eq:rho}
+  \rho(G)=\frac1{2\beta}\sum_{i=2}^n\frac1{\lambda_i^2}=\frac{\BH(G)}{2\beta n}.
+\end{equation}
+Theorem 7 of \cite{SM} gives bounds for $\rho$ for all connected graphs, displayed there as (23), and Theorem 8 gives
+bounds for trees with $n\ge5$ vertices, displayed as (25). The authors remark that the upper bound in (23) and both
+bounds in (25) are not tight. They also state $\rho(P_n)$, which is (24), and $\rho(K_{1,n-1})$, which is (26), and
+write after Theorem 8:
+\begin{quote}
+we conjecture that (24) and (26) provide tight upper and lower bounds for (25)
+\end{quote}
+The same sentence adds the conjecture that (24) is a tight upper bound for (23) as well. All these numbers are those of
+version 2 of the preprint. The journal version was not accessible to us.
+
+The question for trees came up again, apparently independently, in the language of \eqref{eq:BH}. Wei, Li and Yang
+\cite[Problem 6.3]{WLY} asked for lower and upper bounds for the biharmonic index of trees with a given number of
+vertices and for the extremal trees, and Lin \cite[Conjecture 5.3]{Lin} gave the problem the form of part (a) below, with
+the addition that equality holds on the left only for the star and on the right only for the path.
+
+\begin{conjecture}[Siami and Motee \cite{SM}, 2014; part (a) also Lin \cite{Lin}, 2021]\label{conj}\leavevmode
+\begin{enumerate}
+\item[(a)] Every tree $T$ with $n\ge5$ vertices satisfies $\BH(K_{1,n-1})\le\BH(T)\le\BH(P_n)$.
+\item[(b)] Every connected graph $G$ with $n$ vertices satisfies $\BH(G)\le\BH(P_n)$.
+\end{enumerate}
+\end{conjecture}
+
+For $n\ge5$ part (b) follows from the right inequality in (a), because the index becomes smaller when an edge is added to a
+connected graph \cite[Theorem 16]{SM}, \cite[Theorem 4.5]{WLY}. Lin proved the left inequality in (a) for all trees with
+$n\ge8$ vertices and diameter at least $\pi\sqrt[4]{7n/8}-1$ \cite[Theorem 5.2]{Lin}, and found the smallest and the
+largest value for the trees of diameter $3$ and for a family of trees of diameter $4$
+\cite[Theorems 5.1 and 5.5]{Lin}. We have not found a proof of (a) or (b) in the literature. The left inequality
+in (a) is, however, a consequence of a theorem of Cheng \cite{Cheng} from the theory of optimal experimental designs,
+because all trees with $n$ vertices have the same sum and the same product of the nonzero Laplacian eigenvalues.
+Section~\ref{sec:powers} explains this and gives a short proof, also for the sum of the numbers $1/\lambda_i^p$ with a
+real number $p>0$.
+
+For networks of first order, $\dot x=-Lx+\xi$, the sum of the numbers $1/\lambda_i$ takes the place of the sum in
+\eqref{eq:rho}. For a tree, $n$ times this sum is the sum of the distances between all pairs of vertices, and it is a
+classical result that the star and the path are the extremal trees here, too, see \cite[Theorem 2.3]{EJS} and
+\cite[Theorem 4]{SM}.
+
+We prove both parts of Conjecture~\ref{conj}, with uniqueness.
+
+\begin{theorem}\label{thm:main}
+Every tree $T$ with $n\ge3$ vertices satisfies
+\[
+  n(n-2)+\frac1n\ \le\ \BH(T)\ \le\ \frac{n(n^2-1)(2n^2+7)}{180}.
+\]
+Equality holds on the left only for the star and on the right only for the path.
+\end{theorem}
+
+\begin{corollary}\label{cor:graphs}
+Every connected graph $G$ with $n\ge3$ vertices satisfies $\BH(G)\le n(n^2-1)(2n^2+7)/180$, with equality only for
+the path.
+\end{corollary}
+
+By \eqref{eq:rho} this means that $\rho(T)$ lies between $\frac1{2\beta}\bigl(n-2+\frac1{n^2}\bigr)$ and
+$\frac1{360\beta}(n^2-1)(2n^2+7)$ for every tree $T$. These two numbers are (26) and (24) in \cite{SM}, written in another
+way. The values of $\BH$ for the star and the path were also computed in \cite[Section VI]{YYZP}.
+
+The proof is elementary. In Section~\ref{sec:formula} we write $n\BH(T)$ as a sum of squares of whole numbers, one for
+every ordered pair of edges of $T$. The lower bound follows at once. For the upper bound we join two pendant paths at a
+vertex of $T$ to one longer path and show that the sum grows. After finitely many such steps the tree is a path.
+
+\section{A sum over pairs of edges}\label{sec:formula}
+
+Let $T$ be a tree with $n\ge2$ vertices. For edges $e$ and $f$ of $T$ let $N(e,f)$ be the number of unordered pairs of
+vertices for which the path between them contains both $e$ and $f$. Here $e=f$ is allowed. If $T-e$ has
+components with $a$ and $n-a$ vertices, then $N(e,e)=a(n-a)$. If $e\ne f$, then $T-e-f$ has three components. One of
+them contains an end of $e$ and no end of $f$, one contains an end of $f$ and no end of $e$, and the third one lies
+between $e$ and $f$. We call the first two the outer components. If they have $a$ and $b$ vertices, then $N(e,f)=ab$,
+because the path between two vertices contains $e$ and $f$ exactly if one of the vertices lies in each outer component. Let
+\[
+  S(T)=\sum_{e,f}N(e,f)^2,
+\]
+where the sum runs over all ordered pairs of edges, including the pairs with $e=f$.
+
+\begin{lemma}\label{lem:formula}
+$n\BH(T)=S(T)$.
+\end{lemma}
+
+The proof computes the inverse of the matrix $K$ below. Its entries are known: Merris \cite{Merris} described them, and
+\cite[Theorem 2.12]{HM} has them, up to their signs, in the form that we need. We include the short computation.
+
+\begin{proof}
+Choose a direction for every edge, and let $B$ be the matrix with a row for every vertex and a column for every edge in
+which the column of $e$ has the entry $1$ at the head of $e$, the entry $-1$ at its tail, and $0$ elsewhere. Then
+$L=BB^{\mathsf T}$. The matrix $K=B^{\mathsf T}B$ of order $n-1$ has the eigenvalues $\lambda_2,\dots,\lambda_n$, because
+$BB^{\mathsf T}$ and $B^{\mathsf T}B$ have the same nonzero eigenvalues with the same multiplicities, and $L$ has $n-1$ of
+them. So $K$ is invertible, and $\sum_{i\ge2}1/\lambda_i^2$ is the trace of $K^{-2}$. Since $K^{-1}$ is symmetric, this is the
+sum of the squares of all entries of $K^{-1}$.
+
+For an edge $e$ let $X_e$ be the set of vertices of the component of $T-e$ that contains the head of $e$, and let $y_e$ be
+the vector with the entries $1-|X_e|/n$ at the vertices in $X_e$ and $-|X_e|/n$ at all others. The entry of
+$B^{\mathsf T}y_e$ at an edge $f$ is the value of $y_e$ at the head of $f$ minus the value at the tail of $f$. It is $1$ for
+$f=e$. For $f\ne e$ it is $0$, because both ends of $f$ lie in the same component of $T-e$. So the matrix $Y$ with the
+columns $y_e$ satisfies $B^{\mathsf T}Y=I$. The columns of $Y$ have sum $0$. The columns of $B$ also have sum $0$, and they
+span a space of dimension $n-1$, so they span all vectors with sum $0$. Hence $Y=BM$ for some matrix $M$. Now
+$I=B^{\mathsf T}BM=KM$ shows $M=K^{-1}$, and $Y^{\mathsf T}Y=M^{\mathsf T}KM=K^{-1}$. Therefore the entry of $K^{-1}$ at $(e,f)$
+is
+\[
+  \sum_vy_e(v)\,y_f(v)=|X_e\cap X_f|-\frac{|X_e|\,|X_f|}n .
+\]
+If we reverse the direction of $e$, then $y_e$ is replaced by $-y_e$, and the square of the entry stays the same. For $e=f$ the
+entry is $a-a^2/n=N(e,e)/n$ with $a=|X_e|$. For $e\ne f$ we choose the directions such that $X_e$ and $X_f$ are the two
+outer components of $T-e-f$. They are disjoint, and the entry is $-N(e,f)/n$. So the sum of the squares of all entries is
+$S(T)/n^2$, and $\BH(T)=S(T)/n$.
+\end{proof}
+
+\section{The lower bound}\label{sec:lower}
+
+Let $T$ be a tree with $n\ge3$ vertices. For every edge $N(e,e)=a(n-a)\ge n-1$, with equality only if $a=1$ or $a=n-1$, that
+is if one end of $e$ is a leaf. For $e\ne f$ we have $N(e,f)\ge1$. There are $n-1$ edges, so
+\[
+  S(T)\ge(n-1)(n-1)^2+(n-1)(n-2)=(n-1)(n^2-n-1).
+\]
+Equality forces that every edge has an end that is a leaf, and since $n\ge3$ this means that $T$ is a star. For the star
+all the numbers $N(e,f)$ with $e\ne f$ are $1$, so equality holds. By Lemma~\ref{lem:formula} the lower bound for $\BH(T)$
+is $(n-1)(n^2-n-1)/n=n(n-2)+1/n$. This proves the left half of Theorem~\ref{thm:main}.
+
+\section{The upper bound}\label{sec:upper}
+
+Let $T$ be a tree with $n$ vertices that is not a path. We take a leaf of $T$ as the root and choose a vertex $u$ of degree at
+least $3$ whose distance from the root is as large as possible. At least two components of $T-u$ do not contain the root. By
+the choice of $u$ they contain no vertex that has degree at least $3$ in $T$. So they are paths, and each of them is joined
+to $u$ by an edge at one of its ends. Hence there are two pendant paths $u,p_1,\dots,p_a$ and $u,q_1,\dots,q_b$ with
+$a,b\ge1$, where $p_a$ and $q_b$ are leaves. Let $T'$ be the tree that arises from $T$ if we delete the edge $uq_1$ and
+add the edge $p_aq_1$, see Figure~\ref{fig:step}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.85,v/.style={circle,fill,inner sep=1.4pt}]
+  \draw (0,0) ellipse [x radius=1.1,y radius=0.7];
+  \node at (-0.35,0) {$R$};
+  \node[v,label=left:{$u$}] (u) at (1.1,0) {};
+  \node[v,label=above:{$p_1$}] (p1) at (2,0.5) {};
+  \node[v,label=above:{$p_a$}] (pa) at (3.6,0.5) {};
+  \node[v,label=below:{$q_1$}] (q1) at (2,-0.5) {};
+  \node[v,label=below:{$q_b$}] (qb) at (3.6,-0.5) {};
+  \draw (u)--(p1);
+  \draw (u)--(q1);
+  \draw[dashed] (p1)--(pa);
+  \draw[dashed] (q1)--(qb);
+  \node at (-1.7,0) {$T$};
+  \begin{scope}[xshift=6.3cm]
+  \draw (0,0) ellipse [x radius=1.1,y radius=0.7];
+  \node at (-0.35,0) {$R$};
+  \node[v,label=left:{$u$}] (u) at (1.1,0) {};
+  \node[v,label=above:{$p_1$}] (p1) at (2,0) {};
+  \node[v,label=above:{$p_a$}] (pa) at (3.4,0) {};
+  \node[v,label=above:{$q_1$}] (q1) at (4.3,0) {};
+  \node[v,label=above:{$q_b$}] (qb) at (5.7,0) {};
+  \draw (u)--(p1);
+  \draw[dashed] (p1)--(pa);
+  \draw (pa)--(q1);
+  \draw[dashed] (q1)--(qb);
+  \node at (-1.7,0) {$T'$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Two pendant paths at $u$ are joined to one.}\label{fig:step}
+\end{figure}
+
+\begin{lemma}\label{lem:step}
+$S(T)<S(T')$.
+\end{lemma}
+
+This lemma proves the upper bound. In $T'$ the vertex $p_a$ is no longer a leaf, the degree of $u$ is still at least $2$, and
+the other degrees are the same as in $T$. So $T'$ has one leaf less than $T$. As long as the tree is not a path we can repeat
+the step, and after finitely many steps we arrive at $P_n$. Hence $S(T)<S(P_n)$ for every tree $T$ with $n$ vertices that is
+not a path. The value of $S(P_n)$ is computed at the end of this section.
+
+\begin{proof}[Proof of Lemma~\ref{lem:step}]
+Let $R$ be the tree that remains if all vertices $p_i$ and $q_j$ are deleted from $T$. It is the same for $T'$. Since $u$ has
+degree at least $3$ in $T$, the tree $R$ has at least one edge, and $n\ge a+b+2$. For an edge $e$ of $T$ or $T'$ let $s_e$ be
+the number of vertices on the side of $e$ that does not contain $u$. For the edges outside $R$ these are the numbers
+$1,\dots,a$ and $1,\dots,b$ in $T$, and $1,\dots,a+b$ in $T'$. Let $\sigma(l)=1^2+2^2+\dots+l^2$. We split $S(T)$ and
+$S(T')$ into three parts.
+
+\emph{Both edges in $R$.} In both trees the $a+b$ vertices outside $R$ hang at $u$. So $N(e,f)$ is the same in $T$ and in
+$T'$.
+
+\emph{One edge $e$ outside $R$ and one edge $f$ in $R$.} Here $N(e,f)=s_es_f$. The number $s_f$ is the same in both trees.
+Since every such pair occurs in two orders, this part of the sum is
+\[
+  2\Bigl(\sum_{e\notin R}s_e^2\Bigr)\Bigl(\sum_{f\in R}s_f^2\Bigr).
+\]
+The second factor is positive and the same in both trees. The first factor is $\sigma(a)+\sigma(b)$ in $T$ and
+$\sigma(a+b)=\sigma(a)+\sum_{j=1}^b(a+j)^2$ in $T'$, which is larger. So this part is larger in $T'$.
+
+\emph{Both edges outside $R$.} If $e$ and $f$ lie on the same pendant path and $s_e\le s_f$, then $N(e,f)=s_e(n-s_f)$. This
+includes $e=f$. If they lie on different pendant paths, which happens only in $T$, then $N(e,f)=s_es_f$. So the pairs on one
+pendant path $u,x_1,\dots,x_l$ contribute
+\begin{equation}\label{eq:F}
+  F_n(l)=\sum_{j=1}^l(n-j)^2\bigl(j^2+2\sigma(j-1)\bigr)=\sum_{j=1}^l(n-j)^2c_j
+  \qquad\text{with}\qquad c_j=\frac{j(2j^2+1)}3 ,
+\end{equation}
+and this part of the sum is $F_n(a)+F_n(b)+2\sigma(a)\sigma(b)$ in $T$ and $F_n(a+b)$ in $T'$. We fix $a$ and $b$ and
+consider the difference
+\[
+  \Delta(n)=F_n(a+b)-F_n(a)-F_n(b)-2\sigma(a)\sigma(b)
+\]
+as a function of the integer $n\ge a+b+1$. We show that $\Delta(a+b+1)=0$ and that $\Delta(n+1)>\Delta(n)$ for all
+$n\ge a+b+1$. Then $\Delta(n)>0$ for the number $n$ of vertices of $T$, because it is at least $a+b+2$, and the lemma is proved.
+
+Let $m=a+b+1$. The formulas for the numbers $N(e,f)$ of edges outside $R$ also hold if $R$ consists of $u$ alone. We
+apply them to the path $P_m$ in two ways. If $u$ is one of its ends, then all edges lie on one pendant path, and
+$S(P_m)=F_m(a+b)$. If $u$ is the vertex with $a$ vertices on one side and $b$ vertices on the other side, then
+$S(P_m)=F_m(a)+F_m(b)+2\sigma(a)\sigma(b)$. Hence $\Delta(m)=0$.
+
+Now we compare $\Delta(n+1)$ and $\Delta(n)$. Since $\Delta$ is symmetric in $a$ and $b$, we may assume $b\le a$. Put
+$w_j(n)=\bigl((n+1-j)^2-(n-j)^2\bigr)c_j=(2(n-j)+1)c_j$. Then
+\[
+  \Delta(n+1)-\Delta(n)=\sum_{j=a+1}^{a+b}w_j(n)-\sum_{j=1}^bw_j(n)=\sum_{j=1}^b\bigl(w_{a+j}(n)-w_j(n)\bigr).
+\]
+The right side is a linear function of $n$ with the slope $2\sum_{j=1}^b(c_{a+j}-c_j)$, which is positive, because $c_j$ grows with $j$.
+So it is enough to show that it is positive for $n=m$. When $j$ runs from $1$ to $b$, then $m-j$ runs through the numbers
+$a+b,\dots,a+1$. Thus
+\begin{align*}
+  \Delta(m+1)-\Delta(m)&=\sum_{j=1}^b\bigl(w_{m-j}(m)-w_j(m)\bigr)
+    =\sum_{j=1}^b\bigl((2j+1)\,c_{m-j}-(2(m-j)+1)\,c_j\bigr)\\
+  &=\sum_{j=1}^b(2j+1)(2(m-j)+1)\bigl(g(m-j)-g(j)\bigr),
+\end{align*}
+where
+\[
+  g(x)=\frac{c_x}{2x+1}=\frac{x}{2x+1}\cdot\frac{2x^2+1}3 .
+\]
+Both factors of $g(x)$ grow with $x>0$, so $g$ does. For $1\le j\le b$ we have $m-j\ge a+1>b\ge j$. So all terms of the sum
+are positive.
+\end{proof}
+
+It remains to compute $S(P_n)$. With one end of the path as $u$ we get from \eqref{eq:F}
+\[
+  S(P_n)=F_n(n-1)=\frac23\sum_{j=1}^{n-1}(n-j)^2j^3+\frac13\sum_{j=1}^{n-1}(n-j)^2j .
+\]
+The formulas for the sums of the numbers $j^k$ with $k\le5$ show that the first sum is $n^2(n^2-1)(n^2+1)/60$ and the second
+one is $n^2(n^2-1)/12$. So $S(P_n)=n^2(n^2-1)(2n^2+7)/180$. Division by $n$ gives the upper bound for $\BH(T)$, and the proof
+of Theorem~\ref{thm:main} is complete.
+
+\section{All connected graphs}\label{sec:graphs}
+
+As mentioned in the introduction, it is known that additional edges make the index smaller. We repeat the argument.
+
+\begin{proof}[Proof of Corollary~\ref{cor:graphs}]
+Let $T$ be a spanning tree of $G$. The matrix $L(G)$ is the sum of $L(T)$ and of one positive semidefinite matrix for every
+edge of $G$ that is not in $T$. So the $i$th smallest eigenvalue of $L(G)$ is at least the $i$th smallest eigenvalue of $L(T)$,
+for every $i$. If $G\ne T$, then the trace of $L(G)$ is larger than the trace of $L(T)$, and at least one eigenvalue is
+larger. It is not the first one, which is $0$ for both graphs. Hence $\BH(G)\le\BH(T)$ with equality only for $G=T$, and
+Theorem~\ref{thm:main} gives the rest.
+\end{proof}
+
+\section{Other powers of the eigenvalues}\label{sec:powers}
+
+For a real number $p>0$ let $Z_p(G)=\sum_{i=2}^n\lambda_i^{-p}$. So $\BH(G)=nZ_2(G)$, and $nZ_1(T)$ is the sum of the
+distances between all pairs of vertices of a tree $T$. For the star, $n-2$ of the numbers $\lambda_2,\dots,\lambda_n$ are $1$
+and one is $n$.
+
+\begin{proposition}\label{prop:star}
+Let $p>0$ be a real number. Every tree $T$ with $n\ge3$ vertices satisfies $Z_p(T)\ge n-2+n^{-p}$, with equality only for
+the star.
+\end{proposition}
+
+This follows from a theorem of Cheng \cite[Theorem 2.1]{Cheng}. For two functions $f$ and $g$ with certain properties the
+theorem finds the minimum of $\sum f(x_i)$ over all positive numbers $x_1,\dots,x_m$ for which $\sum x_i$ and $\sum g(x_i)$
+are given. With $f(x)=x^{-p}$ and $g(x)=-\log x$, that is for a given sum and a given product, it says that the minimum is
+attained if all $x_i$ except the largest one are equal. For every tree with $n$ vertices the numbers
+$\lambda_2,\dots,\lambda_n$ have the sum $2(n-1)$ and the product $n$, and for the star all of them except the largest one are
+equal. Cheng proved the theorem for the comparison of experimental designs. The connected designs with blocks of size two and
+the smallest possible number of blocks are trees, and it is known that the star is the best of them for $p=1$ and also if one
+wants the largest $\lambda_2$ \cite[Section 9.1]{BC}. We have not seen Proposition~\ref{prop:star} in the literature, and we
+give a short direct proof.
+
+\begin{proof}
+The sum of the numbers $\lambda_2,\dots,\lambda_n$ is the trace of $L$, which is $2(n-1)$. Their product is $n$, because by the
+matrix-tree theorem it is $n$ times the number of spanning trees of $T$. None of them is larger than $n$: if $L'$ is the
+Laplacian matrix of the complement of $T$, then $L+L'=nI-J$, where all entries of $J$ are $1$. So an eigenvector of $L$ for the
+eigenvalue $\lambda_i$ with $i\ge2$, which has sum $0$, is an eigenvector of $L'$ for the eigenvalue $n-\lambda_i$, and this is
+not negative.
+
+Since $n-1>\log n$, there is a real number $\alpha$ with $\alpha(n-1-\log n)=n^{-p}-1+p\log n$. For $x>0$ let
+\[
+  h(x)=x^{-p}-1-\alpha(x-1)+(p+\alpha)\log x .
+\]
+Then $h(1)=0$, $h'(1)=0$ and, by the choice of $\alpha$, also $h(n)=0$. The function $xh'(x)=-px^{-p}-\alpha x+p+\alpha$ is
+strictly concave, so it has at most two zeros. One of them is $1$. Since $h(1)=h(n)=0$, there is another one, $z$, with
+$1<z<n$. So $h'(x)$ is positive for $1<x<z$ and negative for $x<1$ and for $x>z$. It follows that $h(x)\ge0$ for $0<x\le n$,
+with equality only for $x=1$ and $x=n$. We add the inequalities $h(\lambda_i)\ge0$ for $i=2,\dots,n$ and use the sum and the
+product of the $\lambda_i$:
+\[
+  Z_p(T)\ge(n-1)+\alpha(n-1)-(p+\alpha)\log n=n-2+n^{-p}.
+\]
+If equality holds, then every $\lambda_i$ with $i\ge2$ is $1$ or $n$, and since their product is $n$, one of them is $n$. Then
+$0$ is at least a double eigenvalue of $L'$, so the complement of $T$ is not connected. This means that there is a number $r$
+with $1\le r\le n-1$ such that $T$ contains all $r(n-r)$ edges between some $r$ vertices and the other $n-r$ vertices. As $T$ has
+only $n-1$ edges, $r$ is $1$ or $n-1$, and $T$ is a star. For the star equality holds.
+\end{proof}
+
+For $p=2$ this is again the left half of Theorem~\ref{thm:main}. We do not know whether the path has the largest value of $Z_p$
+among all trees with $n$ vertices for every real number $p\ge1$. This is classical for $p=1$, and Theorem~\ref{thm:main} is the
+case $p=2$. By a standard fact on majorization it would be true for all $p\ge1$ if the following question had a positive answer.
+Is the sum of the $k$ largest of the numbers $1/\lambda_2,\dots,1/\lambda_n$ of a tree with $n$ vertices largest for the path, for
+every $k$ with $1\le k\le n-1$? For $k=1$ the answer is yes, because Fiedler \cite[4.3]{Fiedler} proved that
+$\lambda_2\ge2(1-\cos(\pi/n))$ for every connected graph, and for $k=n-1$ this is the case $p=1$ again.
+
+\section{Programs}\label{sec:programs}
+
+Two programs accompany this paper as ancillary files. They are written in Python, need no other packages and share no code.
+Together they run for less than a minute. No computation is used in the proofs.
+
+The program \file{verify.py} computes $\BH$ from the definition \eqref{eq:BH}, by way of the characteristic polynomial of
+$L$, in exact arithmetic. It checks Theorem~\ref{thm:main} for all $985$ trees with $3$ to $12$ vertices, up to isomorphism, and
+Lemma~\ref{lem:step} for every pair of pendant paths at a vertex of one of these trees. It checks
+Corollary~\ref{cor:graphs} for all connected graphs with $3$ to $6$ vertices. For the same $985$ trees it also finds that $Z_p$ is
+smallest only for the star and largest only for the path for $p=1,2,\dots,8$, and, in floating point arithmetic, that the
+answer to the question at the end of Section~\ref{sec:powers} is yes.
+
+The program \file{second\_check.py} follows the proof. For all trees with $3$ to $8$ vertices it checks
+Lemma~\ref{lem:formula}, with the pseudoinverse of $L$, Theorem~\ref{thm:main}, and the values of the three parts of $S(T)$
+and $S(T')$ in the proof of Lemma~\ref{lem:step}. It also tests the two properties of $\Delta$ for $a+b\le30$, the formula
+for $S(P_n)$ for $n\le300$, and, in floating point arithmetic, the properties of the function $h$ in Section~\ref{sec:powers}.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BC}
+R. A. Bailey and P. J. Cameron, Using graphs to find the best block designs, preprint, 2011.
+\href{https://arxiv.org/abs/1111.3768}{arXiv:1111.3768}.
+
+\bibitem{Cheng}
+C.-S. Cheng, An optimization problem with applications to optimal design theory, \emph{Ann. Statist.} \textbf{15} (1987),
+712-723. \href{https://doi.org/10.1214/aos/1176350370}{doi:10.1214/aos/1176350370}. The number of the theorem is that of the
+report with the same title, Technical Report 61, Department of Statistics, University of California, Berkeley, 1986,
+\url{https://digicoll.lib.berkeley.edu/record/85677}.
+
+\bibitem{EJS}
+R. C. Entringer, D. E. Jackson, and D. A. Snyder, Distance in graphs, \emph{Czechoslovak Math. J.} \textbf{26} (1976),
+283-296. \href{https://doi.org/10.21136/CMJ.1976.101401}{doi:10.21136/CMJ.1976.101401}.
+
+\bibitem{Fiedler}
+M. Fiedler, Algebraic connectivity of graphs, \emph{Czechoslovak Math. J.} \textbf{23} (1973), 298-305.
+\href{https://doi.org/10.21136/CMJ.1973.101168}{doi:10.21136/CMJ.1973.101168}.
+
+\bibitem{HM}
+R. Hessert and S. Mallik, Moore-Penrose inverses of the signless Laplacian and edge-Laplacian of graphs,
+\emph{Discrete Math.} \textbf{344} (2021), 112451. \href{https://arxiv.org/abs/2005.03702}{arXiv:2005.03702}.
+
+\bibitem{Lin}
+Z. Lin, The biharmonic index of connected graphs, \emph{AIMS Math.} \textbf{7} (2022), 6050-6065.
+\href{https://arxiv.org/abs/2110.09931}{arXiv:2110.09931}.
+
+\bibitem{Merris}
+R. Merris, An edge version of the matrix-tree theorem and the Wiener index, \emph{Linear Multilinear Algebra} \textbf{25}
+(1989), 291-296. \href{https://doi.org/10.1080/03081088908817955}{doi:10.1080/03081088908817955}.
+
+\bibitem{SM}
+M. Siami and N. Motee, Fundamental limits and tradeoffs on disturbance propagation in large-scale dynamical networks,
+preprint, version 2, 18 December 2014. \href{https://arxiv.org/abs/1403.1494v2}{arXiv:1403.1494v2}. Journal version:
+Fundamental limits and tradeoffs on disturbance propagation in linear dynamical networks, \emph{IEEE Trans. Automat.
+Control} \textbf{61} (2016), 4055-4062. \href{https://doi.org/10.1109/TAC.2016.2547982}{doi:10.1109/TAC.2016.2547982}.
+
+\bibitem{WLY}
+Y. Wei, R.-H. Li, and W. Yang, Biharmonic distance of graphs, preprint, 2021.
+\href{https://arxiv.org/abs/2110.02656}{arXiv:2110.02656}.
+
+\bibitem{YYZP}
+Y. Yi, B. Yang, Z. Zhang, and S. Patterson, Biharmonic distance and the performance of second-order consensus networks with
+stochastic disturbances, in: \emph{2018 Annual American Control Conference}, 2018, 4943-4950.
+\href{https://arxiv.org/abs/1709.02790}{arXiv:1709.02790}.
+
+\end{thebibliography}
+
+\end{document}
