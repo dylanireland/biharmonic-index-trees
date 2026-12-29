@@ -63,7 +63,7 @@ way on these trees and goes through all connected networks with 3 to 6 points.
     python3 second_check.py
 
 This takes a few seconds, shares no code with the first program, and follows the proof with the counts from
-above. Both programs run on GitHub after every change. They cover only small cases. That the statement holds for
+above. They cover only small cases. That the statement holds for
 every n rests on the proof, which does not use them.
 
 ## Earlier work
