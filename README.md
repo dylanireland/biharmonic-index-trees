@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.10452](https://hexagonmath.org/2612.10452).
 
 Which networks without closed loops suffer most from noise, and which ones least? In 2014 M. Siami and
 N. Motee conjectured that a simple chain is the worst and a star the best [1]. In 2021 Z. Lin stated the same
