@@ -1,4 +1,4 @@
-# The biharmonic index of trees: proof of a conjecture of Siami and Motee
+# The biharmonic index of trees: another proof of a conjecture of Siami and Motee
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
@@ -6,8 +6,10 @@ By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: ple
 
 Which networks without closed loops suffer most from noise, and which ones least? In 2014 M. Siami and
 N. Motee conjectured that a simple chain is the worst and a star the best [1]. In 2021 Z. Lin stated the same
-conjecture as a question about a number called the biharmonic index [2]. The paper in this repository,
-[paper.tex](paper.tex), proves it.
+conjecture as a question about a number called the biharmonic index [2]. Myeongjin Kang was the first to publish a proof for
+networks without closed loops, on 17 November 2026 [7]. The paper in this repository,
+[paper.tex](paper.tex), was made public on 25 December 2026 and gives another proof, found without knowledge of that one. It
+has the same main steps. Earlier versions of this page and of the paper wrongly presented the result as new.
 
 ## The question
 
@@ -78,6 +80,10 @@ every n rests on the proof, which does not use them.
 - C.-S. Cheng [4] proved in 1987 a general inequality for the comparison of experiments. The left inequality
   follows from it, because the numbers x have the same sum and the same product for all trees with n points. The
   paper explains this.
+- Myeongjin Kang [7] proved the statement about trees with at least 5 points, including the cases of equality, and
+  reports a formal proof in Lean. With the remark of Wei, Li and Yang and of Siami and Motee, the statement about all
+  connected networks follows. Our proof was found independently and goes the same way. It differs in how it shows that
+  the main step makes the sum larger. The remarks on noisy networks and on other powers are not in [7].
 - The counts above are, up to signs and the factor n, the entries of a matrix that R. Merris [5] described and R.
   Hessert and S. Mallik [6] computed.
 
@@ -104,6 +110,9 @@ program finds that it is so for p up to 8 and n up to 12.
    index](https://doi.org/10.1080/03081088908817955), *Linear and Multilinear Algebra* 25 (1989), 291-296.
 6. R. Hessert and S. Mallik, [Moore-Penrose inverses of the signless Laplacian and edge-Laplacian of
    graphs](https://arxiv.org/abs/2005.03702), *Discrete Mathematics* 344 (2021), 112451.
+
+7. M. Kang, [Extremal trees for the biharmonic index](https://mathdb.com/abs/2611.00095), preprint, MathDB 2611.00095,
+   17 November 2026. Theorem 1.1.
 
 The paper has the full list of references.
 

@@ -1,11 +1,11 @@
-% The biharmonic index of trees: proof of a conjecture of Siami and Motee. Dylan Ireland, December 2026.
+% The biharmonic index of trees: another proof of a conjecture of Siami and Motee. Dylan Ireland, December 2026.
 % One file, the references are at the end. Compile with pdflatex, two runs.
 \documentclass[11pt,reqno]{amsart}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{tikz}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={The biharmonic index of trees: proof of a conjecture of Siami and Motee}, pdfauthor={Dylan Ireland}}
+\hypersetup{pdftitle={The biharmonic index of trees: another proof of a conjecture of Siami and Motee}, pdfauthor={Dylan Ireland}}
 
 \setlength{\textwidth}{6.5in}
 \setlength{\textheight}{9.3in}
@@ -22,7 +22,7 @@
 \newcommand{\BH}{\mathrm{BH}}
 \newcommand{\file}[1]{\texttt{#1}}
 
-\title[The biharmonic index of trees]{The biharmonic index of trees: proof of a conjecture of Siami and Motee}
+\title[The biharmonic index of trees]{The biharmonic index of trees: another proof of a conjecture of Siami and Motee}
 \author{Dylan Ireland}
 \date{December 2026}
 \subjclass[2020]{05C50, 05C05, 05C09, 93A16}
@@ -36,7 +36,9 @@ vertices. The sum of the numbers $1/\lambda_i^2$ over $i\ge2$ measures how stron
 consensus network on $G$, and $n$ times this sum is the biharmonic index $\mathrm{BH}(G)$. Siami and Motee
 conjectured in 2014 that among all trees with $n$ vertices the sum is smallest for the star and largest for the
 path, and that the path has the largest sum even among all connected graphs. Lin stated the conjecture for trees
-again in 2021, with uniqueness. We prove these conjectures. Every tree $T$ with $n\ge3$ vertices satisfies
+again in 2021, with uniqueness, and Kang proved it in November 2026. We give another proof for trees, which was found
+independently of Kang's and has the same main steps, and we derive the statement for all connected graphs from it by a
+known argument. Every tree $T$ with $n\ge3$ vertices satisfies
 $n(n-2)+1/n\le\mathrm{BH}(T)\le n(n^2-1)(2n^2+7)/180$, with equality on the left only for the star and on the right
 only for the path. The upper bound holds for all connected graphs, again with equality only for the path. The proof
 is elementary. It writes $n\,\mathrm{BH}(T)$ as a sum of squares of whole numbers, one for every ordered pair of
@@ -96,8 +98,8 @@ For $n\ge5$ part (b) follows from the right inequality in (a), because the index
 connected graph \cite[Theorem 16]{SM}, \cite[Theorem 4.5]{WLY}. Lin proved the left inequality in (a) for all trees with
 $n\ge8$ vertices and diameter at least $\pi\sqrt[4]{7n/8}-1$ \cite[Theorem 5.2]{Lin}, and found the smallest and the
 largest value for the trees of diameter $3$ and for a family of trees of diameter $4$
-\cite[Theorems 5.1 and 5.5]{Lin}. We have not found a proof of (a) or (b) in the literature. The left inequality
-in (a) is, however, a consequence of a theorem of Cheng \cite{Cheng} from the theory of optimal experimental designs,
+\cite[Theorems 5.1 and 5.5]{Lin}. The left inequality in (a) is also a consequence of a theorem of Cheng \cite{Cheng} from the
+theory of optimal experimental designs,
 because all trees with $n$ vertices have the same sum and the same product of the nonzero Laplacian eigenvalues.
 Section~\ref{sec:powers} explains this and gives a short proof, also for the sum of the numbers $1/\lambda_i^p$ with a
 real number $p>0$.
@@ -107,7 +109,25 @@ For networks of first order, $\dot x=-Lx+\xi$, the sum of the numbers $1/\lambda
 classical result that the star and the path are the extremal trees here, too, see \cite[Theorem 2.3]{EJS} and
 \cite[Theorem 4]{SM}.
 
-We prove both parts of Conjecture~\ref{conj}, with uniqueness.
+\subsection*{An earlier proof}
+
+Part (a) of Conjecture~\ref{conj} was first proved by Kang \cite[Theorem 1.1]{Kang}, with both cases of equality and for all
+$n\ge5$. The preprint was posted on MathDB on 17 November 2026, and it also reports a formal proof in Lean. As we have just
+seen, part (b) follows from this theorem and the known fact about additional edges. The first version of the present paper was made public on
+25 December 2026, without knowledge of Kang's work, and called both parts open. That was wrong.
+
+The two proofs were found independently, but they have the same main steps: the entries of the inverse of the edge version
+of the Laplacian matrix (Lemma~\ref{lem:formula}), the sum over pairs of edges, the lower bound that is read off from it, and for
+the upper bound the step in which two pendant paths at a vertex are joined to one. The comparison starts in both proofs
+with the path, where the step changes nothing. They differ in the proof that the sum
+grows in this step. Kang computes the change as an explicit polynomial, and all its terms are positive. In
+Section~\ref{sec:upper} we let the number of vertices grow by one and show that the difference of the two sums grows too, because it
+changes by a sum of positive terms. Kang's preprint does not treat the connection with consensus networks, all connected graphs
+(Corollary~\ref{cor:graphs}) and other powers of the eigenvalues (Proposition~\ref{prop:star}).
+
+\subsection*{Results}
+
+We give our proof of both parts of Conjecture~\ref{conj}, with uniqueness.
 
 \begin{theorem}\label{thm:main}
 Every tree $T$ with $n\ge3$ vertices satisfies
@@ -414,6 +434,10 @@ M. Fiedler, Algebraic connectivity of graphs, \emph{Czechoslovak Math. J.} \text
 \bibitem{HM}
 R. Hessert and S. Mallik, Moore-Penrose inverses of the signless Laplacian and edge-Laplacian of graphs,
 \emph{Discrete Math.} \textbf{344} (2021), 112451. \href{https://arxiv.org/abs/2005.03702}{arXiv:2005.03702}.
+
+\bibitem{Kang}
+M. Kang, Extremal trees for the biharmonic index, preprint, version 1, 17 November 2026, MathDB 2611.00095.
+\url{https://mathdb.com/abs/2611.00095}.
 
 \bibitem{Lin}
 Z. Lin, The biharmonic index of connected graphs, \emph{AIMS Math.} \textbf{7} (2022), 6050-6065.
